@@ -63,10 +63,6 @@ nmap -Pn -sV -sC 10.129.102.95 -v -oA nmap/SolidState_detailed
 
 > [!NOTE]- Add a Host to /etc/hosts
 > **```echo "<target_IP> solid-state-security.com" | sudo tee -a /etc/hosts```**
-> 
-> ---
-> 
-> ![[Pasted image 20261128163541.png]]
 
 <br></br>
 

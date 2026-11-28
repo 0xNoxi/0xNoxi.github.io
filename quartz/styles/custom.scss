@@ -86,7 +86,6 @@ h6::before {
       terminal-done 0.01s linear calc(var(--delay) + var(--dur)) forwards;
   }
 
-  @include scanlines(0);
 }
 
 @keyframes terminal-typing {
