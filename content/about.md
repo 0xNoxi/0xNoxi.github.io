@@ -6,7 +6,7 @@ title: "~/about"
 
 `> whoami`
 
-I'm Fabian (Noxi), an aspiring penetration tester.
+I'm Noxi, an offensive security enthusiast.
 
 I started from zero with no IT background and am building my skills through hands-on practice on platforms like Hack The Box, TryHackMe and TCM Security. My focus is on understanding how systems fail. This site documents what I learn along the way: write-ups, notes and projects.
 
