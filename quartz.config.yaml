@@ -1,6 +1,6 @@
 # yaml-language-server: $schema=./quartz/plugins/quartz-plugins.schema.json
 configuration:
-  pageTitle: 0xNoxi's Blog
+  pageTitle: 0xNoxi@blog:~$
   pageTitleSuffix: ""
   enableSPA: true
   enablePopovers: true
@@ -194,7 +194,7 @@ plugins:
       priority: 30
       group: toolbar
   - source: "@quartz-community/reader-mode"
-    enabled: true
+    enabled: false
     layout:
       position: left
       priority: 35
