@@ -9,8 +9,8 @@
 > [!example] **Briefing**
 > **Authority is a medium-rated Windows machine which is part of the CPTS Preparation Track on Hack The Box.**
 >
-> The machine challenges users to exploit SMB misconfigurations, such as anonymous access and insufficient permissions, which can lead to the disclosure of sensitive information. Credentials discovered in the exposed files provide access to a web application running Apache Tomcat Configuration Editor.
-> By accessing the Configuration Editor, we can manipulate the LDAP connection settings and capture additional credentials. These credentials allow us to exploit the ESC1 vulnerability in Active Directory Certificate Services (AD CS), obtain a certificate for the Administrator account, and ultimately gain administrative access to the domain.
+> The machine challenges users to exploit SMB misconfigurations, for example anonymous access and insufficient permissions, this can lead to the disclosure of sensitive information. Credentials discovered in the exposed files gives access to a web application running "Apache Tomcat Configuration Editor".
+> Accessing the Configuration Editor, a user can manipulate the LDAP connection settings and capture additional credentials. This leads to exploitation of the ESC1 vulnerability in Active Directory Certificate Services (AD CS), adversaries can obtain a certificate for the Administrator account, and can compromise the domain. 
 
 <br></br>
 <span style="color:rgb(89, 84, 84)"><h1 style="text-align: center; font-size: 2em;"></span>

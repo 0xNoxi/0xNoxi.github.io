@@ -11,7 +11,7 @@
 > 
 > The challenge starts with bypassing the website's authentication, which allows a web shell to be uploaded via a file upload vulnerability. Executing a command through the web shell spawns a reverse shell back to the attacker's machine. 
 > 
-> Information disclosure from a database configuration file reveals MySQL credentials, enabling lateral movement to another user. Privilege escalation is achieved through PATH hijacking: a custom SUID binary calls `cat` without specifying its full path, allowing a malicious `cat` placed earlier in the `PATH` to be executed with elevated privileges instead.
+> Information disclosure from a database configuration file reveals MySQL credentials, making it possible to lateral move over to another user. Through PATH hijacking: a custom SUID binary calls `cat` without specifying its full path, allowing a malicious `cat` placed earlier in the `PATH` to be executed with elevated privileges instead leading to privilege escalation.
 
 
 <br></br>
@@ -81,7 +81,7 @@ Service Info: OS: Linux; CPE: cpe:/o:linux:linux_kernel
 
 <br></br>
 
-Logging in as root without a password is possible when SSH is misconfigured, for example when `PermitRootLogin` and `PermitEmptyPasswords` are enabled in `sshd_config` and root has an empty password. In this case we would need a public key otherwise there's no way to get access.
+(In general, root login without a password is possible if `PermitRootLogin yes` and `PermitEmptyPasswords yes` are set and the root account has no password. That's not the case here, though the server rejects us outright with a publickey-only error.)
 
 ```
 ssh root@10.129.102.239
@@ -473,10 +473,10 @@ Then run `/bin/bash -p`.
 
 <br></br>
 
-That's it, we fully compromised the Linux machine  and even put a backdoor (`/tmp/cat`) on the target system. Theoretically, we could use this to escalate our privileges to root at any time from any user, but realistically `/bin/cat` is now effectively broken, which we can clearly see when we try to read the `root.txt` file. 
+That's it, we fully compromised the Linux machine and even left a backdoor behind: `/tmp/cat`. Since our `$PATH` still points to `/tmp` before the system directories, simply running `cat` without a full path would execute our backdoor script instead of the real binary, and we could use this at any time to re-escalate to root from any user sharing this `$PATH`. The catch is that unqualified `cat` is no longer safe for normal use, as we can see when trying to read `root.txt`: we have to call the real binary via its full path (`/bin/cat`) instead. 
 
 ```
 /bin/cat /root/root.txt
 ```
-- In order to run `cat` we need to provide the full path. 
+- To run `cat`, we need to provide the full path to the binary.
 

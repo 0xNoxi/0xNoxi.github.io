@@ -13,12 +13,12 @@ I started from zero with no IT background and am building my skills through hand
 ## What I'm doing right now
 
 - Practicing on Hack The Box Labs
-- Hack The Box CTPS Preparation
+- Hack The Box CPTS Preparation
 - Writing this blog (obviously)
 
 ## What I'm looking for
 
-entry position in penetration testing / attack simulation in remote.
+I'm looking for an entry-level position in penetration testing or adversary/attack simulation, ideally remote.
 
 ## What you'll find here
 
