@@ -445,10 +445,11 @@ export PATH=/tmp:$PATH
 ```
 echo $PATH
 ```
+- make sure the path is edited correctly
 
 ![[Pasted image 20261201180044.png]]
 
-Now we have to run `sysinfo` once:
+Now we have to run `sysinfo` once. Remember, this one time we have to run this binary in order to change the permissions for the `/bin/bash` file so that we are allowed to run `bash` and specifically have the SUID-Bit set so we can run it as `root` instead of `theseus`. 
 
 ```
 /bin/sysinfo
@@ -456,7 +457,7 @@ Now we have to run `sysinfo` once:
 
 ![[Pasted image 20261129194920.png|549]]
 
-Then run `/bin/bash -p` 
+Then run `/bin/bash -p`. 
 
 ```
 /bin/bash -p
@@ -472,9 +473,10 @@ Then run `/bin/bash -p`
 
 <br></br>
 
-In order to run `cat` we need to provide the full path.
+That's it, we fully compromised the Linux machine  and even put a backdoor (`/tmp/cat`) on the target system. Theoretically, we could use this to escalate our privileges to root at any time from any user, but realistically `/bin/cat` is now effectively broken, which we can clearly see when we try to read the `root.txt` file. 
 
 ```
 /bin/cat /root/root.txt
 ```
+- In order to run `cat` we need to provide the full path. 
 
